@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gemarius McClain · website concept</title>
+<meta name="description" content="Website concept for Gemarius McClain: actor and filmmaker in Seattle, Washington. Not his official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/bg/cinema-wide.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="assets/bg/cinema-phone.webp" media="(max-width: 700px)">
+<link rel="preload" as="image" href="assets/photos/coat-shades.webp" fetchpriority="high">
+<!-- Package 2 · Double Feature (2026-12-14). His brief: "Fun and my favorite color is green so some of that."
+     One device: his own movie palace. He writes, directs and stars in his films, so the site is the cinema that shows them.
+     Hero wow: the house is dark, the projector flickers on and he's on the big screen in the coat and shades; the camera pushes in.
+     Then: Now showing (his reel + three of his films play on the screen, picked from ticket stubs) → photos riding the projector beam
+     → the house lights come up green in the lobby (Best Comedian) → the programme (credits) → Casting & bookings back in the dark.
+     Teal night for the villain/horror side, green for the comedy. Gemini art (green-screen cinema screens keyed out); his photos untouched.
+     2026-12-15: client picked this package. He's 18 (Harrison confirmed), so his email and socials are on the page
+     (Harrison asked for them; email assembled in JS so it isn't in the raw HTML for scrapers; phone removed 2026-12-16 on his ask). No agent yet. -->
+<style>
+  :root {
+    --night: #061518; --teal: #0d2a30; --teal-2: #123840; --cream: #f3ead6; --ivory: #fbf5e6; --ink: #13211f; --muted: #58655f;
+    --brass: #d3ae63; --brass-soft: rgba(211,174,99,.45); --go: #3fe08b; --go-deep: #1fbf6c; --mint: #cfe9d9;
+    --gutter: clamp(20px, 6vw, 96px);
+    --display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif; --body: 'Manrope', system-ui, sans-serif; --mono: 'DM Mono', ui-monospace, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { overflow-x: clip; scroll-behavior: smooth; background: var(--night); }
+  body { margin: 0; background: var(--night); color: var(--cream); font: 400 17px/1.6 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; margin: 0; line-height: .9; letter-spacing: .01em; }
+  h2 { font-size: clamp(54px, 7vw, 108px); }
+  .kicker { font: 500 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--brass); margin: 0 0 14px; }
+
+  /* ---------- Nav ---------- */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: center; gap: clamp(18px, 3vw, 44px);
+    padding: calc(22px + env(safe-area-inset-top)) var(--gutter) 0; font: 500 13px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+  .nav a { text-decoration: none; color: rgba(243,234,214,.82); padding: 14px 0; }
+  .nav a:hover, .nav .bk-link { color: var(--go); }
+
+  /* ---------- Hero: the big screen ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 600px; overflow: hidden; background: #03090a; isolation: isolate; }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 16 / 9;
+    width: max(100%, calc(max(var(--screen, 100svh), 600px) * 16 / 9)); }
+  .dolly { position: absolute; inset: 0; transform-origin: 50% 41%; }
+  .dolly .house { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .screen { position: absolute; left: 29.4%; top: 20.9%; width: 41.3%; height: 40.4%; z-index: 1; overflow: hidden; background: #081419;
+    box-shadow: 0 0 0 12px #081419; /* under the house art's feathered screen edge (r7), so the soft ramp shows plate, not the page */ }
+  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
+    mask-composite: intersect; }
+  /* hero: the coat dissolves into the screen (no hard collar line at the bottom), sides feathered wider, same as the bookings blend */
+  .hero .screen { background: radial-gradient(80% 90% at 50% 40%, #12293a, #081419 75%); }
+  .hero .screen img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 58%, transparent 97%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 58%, transparent 97%); }
+  /* r7: the screen's light spills onto the masking, curtains and stage (baked in build/prep_glow.py), so the picture blends into the room */
+  .dolly .glow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .screen::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35)); }
+  .stage.phone { display: none; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; z-index: 5; pointer-events: none; background: linear-gradient(180deg, rgba(3,9,10,0), #03090a); }
+  .houselights { position: absolute; inset: 0; z-index: 3; background: #020607; opacity: .86; pointer-events: none; }
+  .spill { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    background: radial-gradient(46% 42% at 50% 42%, rgba(160,220,230,.16), rgba(160,220,230,0) 70%); }
+  .titles { position: absolute; z-index: 6; left: var(--gutter); right: var(--gutter); bottom: clamp(40px, calc(var(--screen, 100svh) * .07), 90px); text-align: center; }
+  .titles::before { content: ''; position: absolute; inset: -70px -10% -50px; z-index: -1; background: radial-gradient(55% 62% at 50% 62%, rgba(3,9,10,.94), rgba(3,9,10,.6) 50%, rgba(3,9,10,0) 78%); }
+  .titles h1 { position: relative; font-size: clamp(58px, 7.2vw, 128px); color: var(--cream); letter-spacing: .03em; opacity: 0; transform: scale(1.06);
+    text-shadow: 0 3px 22px rgba(0,0,0,.75), 0 0 40px rgba(160,220,230,.25); }
+  /* projector shimmer: a copy of the name, gradient-clipped, a bright band sweeps across every few seconds */
+  .titles h1::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; text-shadow: none; color: transparent;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 44%, rgba(196,255,222,.55) 48%, rgba(255,255,255,.95) 50%, rgba(196,255,222,.55) 52%, rgba(255,255,255,0) 56%) no-repeat;
+    background-size: 300% 100%; background-position: 150% 0; -webkit-background-clip: text; background-clip: text; }
+  .hero.go .titles h1::after { animation: sheen 10s 1.6s ease-in-out infinite; }
+  /* a slow 4.5 s pass, then a long rest: anything quicker read like a glitch */
+  @keyframes sheen { 0% { background-position: 150% 0; } 45%, 100% { background-position: -50% 0; } }
+  .titles p { margin: 12px 0 0; font: 500 18px/1.5 var(--body); color: var(--cream); opacity: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.8); }
+  .titles p b { font-weight: 700; color: var(--ivory); }
+  /* rotating credit under the name: one at a time, stacked in one grid cell so the line never jumps */
+  .credit-roll { display: grid; justify-items: center; }
+  .credit-roll > span { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .credit-roll > span.on { opacity: 1; transform: none; }
+  .credit-roll > span.off { opacity: 0; transform: translateY(-10px); }
+  .ring { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; text-decoration: none; font: 500 14px/1 var(--mono); letter-spacing: .2em;
+    text-transform: uppercase; color: var(--go); opacity: 0; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.8); }
+  .ring i { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--go); display: grid; place-items: center; transition: background .2s; }
+  .ring i::before { content: ''; border-left: 13px solid var(--go); border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; transition: border-color .2s; }
+  .ring:hover i { background: var(--go); } .ring:hover i::before { border-left-color: var(--night); }
+  .hero.go .screen img, .hero.go .glow { animation: flicker .9s .15s steps(1, end) forwards; opacity: 0; }
+  .hero.go .houselights { animation: dimdown 1.4s .25s ease forwards; }
+  .hero.go .spill { animation: show 1s .6s ease forwards; }
+  .hero.go .dolly { animation: push 5.5s .3s cubic-bezier(.25,.6,.2,1) forwards; }
+  .hero.go .titles h1 { animation: title .9s .35s cubic-bezier(.2,.8,.2,1) forwards; }
+  .hero.go .titles p, .hero.go .ring { animation: show .8s 1s ease forwards; }
+  @keyframes flicker { 0% { opacity: .5; } 12% { opacity: 0; } 22% { opacity: .8; } 30% { opacity: .2; } 40% { opacity: 1; } 52% { opacity: .7; } 60%, 100% { opacity: 1; } }
+  @keyframes dimdown { to { opacity: .2; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes push { to { transform: scale(1.16); } }
+  @keyframes title { to { opacity: 1; transform: none; } }
+
+  /* ---------- Socials: right under the hero, his Linktree as ticket stubs ---------- */
+  .socials { position: relative; padding: clamp(56px, 6vw, 84px) var(--gutter) clamp(60px, 6.5vw, 90px); background: #03090a; }
+  .socials-in { max-width: 1240px; margin: 0 auto; }
+  .socials-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+  .socials h2 { font-size: clamp(44px, 5vw, 72px); }
+  .socials-head .kicker { margin: 0; color: #e7c77f; }
+  .soc-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  /* YouTube leads: his films as thumbnails */
+  .yt { position: relative; background: #081419; padding: 18px; box-shadow: 0 0 0 1px var(--brass-soft), 0 0 60px rgba(160,220,230,.12), 0 30px 70px rgba(0,0,0,.55); }
+  .yt-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .yt-head i { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--go); color: var(--night); display: grid; place-items: center; }
+  .yt-head i svg { width: 27px; height: 27px; }
+  .yt-head b { display: block; font: 800 34px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--cream); }
+  .yt-head span span { display: block; margin-top: 4px; font: 500 13.5px/1.2 var(--mono); color: #e7c77f; letter-spacing: .06em; }
+  .yt-go { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 42px; box-sizing: border-box; padding: 14px 18px; background: var(--go); color: var(--night); text-decoration: none;
+    font: 500 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; transition: background .2s, transform .2s; }
+  .yt-go:hover { background: #6ff0aa; transform: translateY(-2px); }
+  .yt-go:focus-visible, .vid:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; }
+  .vids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vid { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; text-decoration: none; color: var(--cream); }
+  .vid img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .3s; filter: brightness(.92); }
+  .vid::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,9,10,0) 55%, rgba(3,9,10,.85)); }
+  .vid span { position: absolute; z-index: 1; left: 14px; right: 60px; bottom: 11px; font: 800 20px/1.05 var(--display); text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  .vid i { position: absolute; z-index: 1; right: 12px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--go); display: grid; place-items: center; background: rgba(3,9,10,.5); transition: background .2s; }
+  .vid i::before { content: ''; border-left: 11px solid var(--go); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+  .vid:hover img { transform: scale(1.05); filter: none; }
+  .vid:hover i { background: var(--go); } .vid:hover i::before { border-left-color: var(--night); }
+  /* the rest: plain ticket stubs, no pictures */
+  .soc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .soc a { box-sizing: border-box; height: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px 18px 16px 18px;
+    background: var(--ivory); color: var(--ink); text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s;
+    -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
+  .soc a:hover { transform: translateX(-4px); background: #e6f7ec; box-shadow: inset 4px 0 var(--go-deep); }
+  .soc a:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; }
+  .soc i { width: 44px; height: 44px; border-radius: 50%; background: var(--night); color: var(--go); display: grid; place-items: center; }
+  .soc svg { width: 22px; height: 22px; }
+  .soc b { display: block; font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+  .soc span span { display: block; margin-top: 5px; font: 500 13.5px/1.2 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  .soc .all a { background: var(--go); }
+  .soc .all a:hover { background: #6ff0aa; box-shadow: none; }
+  .soc .all span span { color: var(--night); white-space: nowrap; }
+
+  /* ---------- Now showing: player + ticket stubs on the curtain ---------- */
+  .showing { position: relative; padding: clamp(90px, 10vw, 140px) var(--gutter) clamp(100px, 11vw, 150px); isolation: isolate; }
+  .showing .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .showing .bg img { width: 100%; height: 100%; object-fit: cover; }
+  .showing .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #03090a 0, rgba(3,9,10,.35) 22%, rgba(3,9,10,.2) 70%, var(--night) 100%); }
+  .showing-head { max-width: 1240px; margin: 0 auto 34px; }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(20px, 3vw, 40px); max-width: 1240px; margin: 0 auto; align-items: start; }
+  .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden;
+    box-shadow: 0 0 0 1px var(--brass-soft), 0 0 60px rgba(160,220,230,.18), 0 40px 90px rgba(0,0,0,.7); }
+  .player-frame iframe, .player-start { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player-start { padding: 0; background: #000; cursor: pointer; }
+  .player-start img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); }
+  .player-btn { position: absolute; left: clamp(16px, 3vw, 34px); bottom: clamp(16px, 3vw, 34px); display: inline-flex; align-items: center; gap: 12px;
+    padding: 15px 24px 15px 18px; background: var(--go); color: var(--night); font: 500 14px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: transform .2s; }
+  .player-btn i { width: 0; height: 0; border-left: 14px solid var(--night); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .player-start:hover .player-btn { transform: scale(1.05); }
+  .player-now { margin: 14px 0 0; font: 500 14px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+  .player-now::before { content: '● '; color: var(--go); }
+  .stubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .stubs button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; width: 100%;
+    padding: 12px 16px 12px 12px; background: var(--ivory); color: var(--ink); transition: transform .2s, background .2s;
+    -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
+  .stubs button:hover { transform: translateX(-6px); }
+  .stubs button:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; }
+  .stubs img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; }
+  .stubs b { display: block; font: 800 21px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .stubs .meta { display: block; margin-top: 4px; font: 400 14px/1.35 var(--mono); color: var(--muted); }
+  .stubs .act { display: block; margin-top: 6px; font: 500 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--go-deep); }
+  .stubs .act::before { content: '▶ Play'; }
+  .stubs .on { background: #e6f7ec; box-shadow: inset 4px 0 var(--go-deep); }
+  .stubs .on .act::before { content: '● Now playing'; }
+
+  /* ---------- Photos riding the projector beam (pinned, slides sideways on desktop) ---------- */
+  .beam { position: relative; height: calc(var(--screen, 100svh) * 3); background: #03090a; }
+  .beam .pin { position: sticky; top: 0; height: var(--screen, 100svh); min-height: 600px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center; }
+  .beam .bg { position: absolute; inset: 0; z-index: -1; }
+  .beam .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+  .beam .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--night) 0, rgba(3,9,10,0) 16%, rgba(3,9,10,0) 84%, #03090a 100%); }
+  .beam h2 { position: relative; z-index: 2; margin: 0 var(--gutter); text-shadow: 0 4px 24px rgba(3,9,10,.7); }
+  .rail { overflow: hidden; padding: 46px 0 34px; }
+  .track { display: flex; gap: clamp(24px, 3vw, 48px); padding: 0 var(--gutter); width: max-content; will-change: transform; }
+  .frame { display: block; flex: none; height: calc(var(--screen, 100svh) * .5); max-height: 540px; min-height: 300px; aspect-ratio: 3 / 4; overflow: hidden; text-decoration: none;
+    box-shadow: 0 0 0 1px rgba(211,174,99,.5), 0 0 0 9px #050c0d, 0 0 0 10px rgba(211,174,99,.25), 0 30px 60px rgba(0,0,0,.6); transition: transform .3s; }
+  .frame:nth-child(odd) { transform: translateY(-26px); } .frame:nth-child(even) { transform: translateY(26px); }
+  .frame:hover { transform: translateY(0) scale(1.02); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame img.tight { transform: scale(1.45); transform-origin: var(--face, 50% 25%); } /* 3/4 shots cropped in to a headshot; the lightbox opens the whole photo */
+
+  /* ---------- The house lights come up: lobby, comedy ---------- */
+  .lobby { position: relative; min-height: max(var(--screen, 100svh), 640px); isolation: isolate; overflow: hidden; display: flex; align-items: center;
+    padding: clamp(90px, 10vw, 130px) var(--gutter); color: var(--ink); }
+  .lobby .bg { position: absolute; inset: 0; z-index: -1; }
+  .lobby .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .lobby .bg::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #03090a 0, rgba(3,9,10,0) 14%); }
+  .lobby-grid { display: grid; grid-template-columns: minmax(280px, 400px) auto; gap: clamp(30px, 5vw, 80px); align-items: center; width: 100%; max-width: 1240px; margin: 0 auto; }
+  .award { background: rgba(251,245,230,.9); padding: clamp(28px, 3vw, 40px); box-shadow: 0 0 0 1px var(--brass), 0 0 0 7px rgba(251,245,230,.9), 0 0 0 8px var(--brass), 0 30px 60px rgba(30,60,45,.25); text-align: center; }
+  .award .kicker { color: #8a6a2a; }
+  .award h2 { font-size: clamp(46px, 5vw, 72px); color: var(--ink); }
+  .award p { margin: 14px 0 0; font: 500 17px/1.5 var(--body); color: var(--ink); text-wrap: balance; }
+  .award small { display: block; margin-top: 14px; font: 400 15px/1.5 var(--mono); color: var(--muted); }
+  .award small span { display: block; }
+  .award .ring { opacity: 1; color: var(--go-deep); margin-top: 22px; text-shadow: none; }
+  .award .ring i { border-color: var(--go-deep); } .award .ring i::before { border-left-color: var(--go-deep); }
+  .award .ring:hover i { background: var(--go-deep); } .award .ring:hover i::before { border-left-color: var(--ivory); }
+  .cards { display: flex; gap: clamp(18px, 2.4vw, 34px); align-items: flex-start; }
+  .card { display: block; width: clamp(180px, 19vw, 280px); padding: 10px; background: #1b3a2f; box-shadow: inset 0 0 0 2px var(--brass), 0 26px 50px rgba(20,50,35,.35); text-decoration: none; }
+  .card:nth-child(2) { margin-top: 70px; }
+  .card img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; }
+  .card .crop { display: block; overflow: hidden; }
+  .card .crop img { transform: scale(1.28); transform-origin: 55% 100%; }
+
+  /* ---------- Programme (credits) ---------- */
+  .programme { position: relative; padding: clamp(100px, 11vw, 150px) var(--gutter); isolation: isolate; }
+  .programme .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .programme .bg img { width: 100%; height: 100%; object-fit: cover; }
+  .programme .bg::after { content: ''; position: absolute; inset: 0; background: rgba(3,9,10,.45); }
+  .prog { max-width: 920px; margin: 0 auto; background: var(--ivory); color: var(--ink); padding: clamp(36px, 5vw, 64px) clamp(22px, 5vw, 64px);
+    box-shadow: 0 40px 90px rgba(0,0,0,.55); position: relative; }
+  .prog::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--brass); pointer-events: none; }
+  .prog h2 { color: var(--ink); text-align: center; margin-bottom: 30px; font-size: clamp(56px, 6vw, 92px); }
+  .prog h3 { margin: 30px 0 4px; font: 500 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: #8a6a2a; text-align: center; }
+  .prog ol { list-style: none; margin: 0; padding: 0; }
+  .prog li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) 70px; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(19,33,31,.14); align-items: baseline; }
+  .prog li b { font: 800 22px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  .prog li span { font: 400 15.5px/1.4 var(--body); color: var(--ink); }
+  .prog li span i { font-style: normal; color: var(--muted); }
+  .prog li time { font: 500 15px/1 var(--mono); text-align: right; color: var(--muted); white-space: nowrap; }
+  .prog .dir { display: block; font: 400 13.5px/1.3 var(--mono); color: #1d8a55; margin-top: 3px; letter-spacing: .04em; }
+  /* his own portfolio deck (Pitch link he emailed 2026-12-16, replaced the 12-15 PDF), at the foot of the programme */
+  .prog .folio { margin: 38px 0 0; text-align: center; }
+  .prog .folio a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 26px; box-sizing: border-box;
+    background: var(--ink); color: var(--ivory); text-decoration: none; font: 800 19px/1 var(--display); letter-spacing: .08em; text-transform: uppercase;
+    box-shadow: inset 0 0 0 1px var(--brass), 0 10px 24px rgba(19,33,31,.22); transition: background .25s ease, color .25s ease, transform .25s ease; }
+  .prog .folio a::before { content: ''; width: 9px; height: 9px; background: var(--go); border-radius: 50%; box-shadow: 0 0 10px var(--go); }
+  .prog .folio a:hover { background: #1d8a55; transform: translateY(-2px); }
+  .prog .folio a:focus-visible { outline: 2px solid #1d8a55; outline-offset: 4px; }
+  .prog .folio a { white-space: nowrap; }
+  @media (max-width: 359px) { .prog .folio a { padding: 12px 18px; gap: 10px; font-size: 17px; letter-spacing: .05em; } }
+  .prog .folio small { display: block; margin-top: 10px; font: 400 13px/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
+
+  /* ---------- Casting & bookings: back in the dark ---------- */
+  footer { position: relative; height: max(var(--screen, 100svh), 600px); overflow: hidden; isolation: isolate; background: #03090a; }
+  footer .stage { top: 0; left: 62%; transform: translate(-50%, -4%); width: max(130%, calc(max(var(--screen, 100svh), 600px) * 1.3 * 16 / 9)); }
+  footer .screen img { object-position: 50% 16%; }
+  footer .houselights { opacity: .35; }
+  .bk { position: absolute; z-index: 6; left: var(--gutter); top: 50%; transform: translateY(-50%); max-width: 440px; }
+  .bk::before { content: ''; position: absolute; inset: -80px -110px; z-index: -1; background: radial-gradient(58% 58% at 45% 50%, rgba(3,9,10,.95), rgba(3,9,10,.75) 45%, rgba(3,9,10,0) 78%); }
+  .bk, .bk p, .bk a { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.75); }
+  .bk .kicker { font-size: 15px; color: #f0d593; letter-spacing: .2em; }
+  .bk h2 { font-size: clamp(56px, 6vw, 96px); }
+  .bk .loc { margin: 18px 0 0; font: 500 19px/1.5 var(--body); color: var(--ivory); }
+  .contact { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; }
+  .contact li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 10px; }
+  .contact small { font: 500 12.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #e7c77f; }
+  .contact a { display: block; padding: 8px 0; min-height: 40px; box-sizing: border-box; font: 600 18px/1.35 var(--body); color: var(--go); text-decoration: none; overflow-wrap: anywhere; }
+  .contact a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bk .ring { opacity: 1; margin-top: 22px; }
+  .colophon { position: absolute; z-index: 6; left: var(--gutter); right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom)); margin: 0; font-size: 13px; color: rgba(243,234,214,.7); }
+  .built-by { display: inline-block; font-size: 12px; letter-spacing: .02em; opacity: .85; padding-left: 12px; margin-left: 8px; border-left: 1px solid rgba(243,234,214,.3); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+
+  [data-in] { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  [data-in].in { opacity: 1; transform: none; }
+
+  .lb { position: fixed; inset: 0; z-index: 10000; background: rgba(3,9,10,.95); display: grid; place-items: center; }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: 92vw; max-height: 88vh; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .lb button { position: absolute; background: none; border: 0; color: var(--cream); font-size: 44px; cursor: pointer; padding: 12px 18px; }
+  .lb-x { top: 10px; right: 10px; } .lb-p { left: 6px; top: 50%; transform: translateY(-50%); } .lb-n { right: 6px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 1100px) {
+    .soc-grid { grid-template-columns: minmax(0, 1fr); }
+    .soc { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+    .box { grid-template-columns: 1fr; }
+    .stubs { grid-template-columns: 1fr 1fr; }
+    .stubs li:first-child { grid-column: 1 / -1; }
+    .lobby-grid { grid-template-columns: 1fr; justify-items: start; }
+  }
+  /* ---------- Phones / tablets: no pinned slide, the strip swipes ---------- */
+  @media (max-width: 900px) {
+    .beam { height: auto; }
+    .beam .pin { position: relative; height: auto; min-height: 0; padding: 30px 0 70px; }
+    .beam h2 { position: static; margin: 0 var(--gutter) 20px; }
+    .rail { padding: 10px 0 30px; }
+    .track { width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+    .frame { height: auto; min-height: 0; max-height: none; width: 100%; box-shadow: 0 0 0 1px rgba(211,174,99,.5), 0 0 0 6px #050c0d, 0 0 0 7px rgba(211,174,99,.25), 0 20px 40px rgba(0,0,0,.6); }
+    .frame:nth-child(odd) { transform: none; } .frame:nth-child(even) { transform: translateY(34px); }
+    .frame:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); margin-top: 40px; }
+  }
+  @media (max-width: 700px) {
+    .nav { gap: 16px; font-size: 12px; letter-spacing: .14em; }
+    .hero { min-height: 520px; }
+    .stage.desk { display: none; } .stage.phone { display: block; }
+    .stage.phone { aspect-ratio: 9 / 16; top: 0; transform: translateX(-50%); width: max(100%, calc(var(--screen, 100svh) * 9 / 16)); }
+    .stage.phone .dolly { transform-origin: 50% 38%; }
+    .stage.phone .screen { left: 22.9%; top: 18.8%; width: 54.2%; height: 39.8%; }
+    .stage.phone .screen img { object-position: 50% 50%; }
+    footer .stage.phone .screen img { object-position: 50% 22%; }
+    .hero.go .dolly { animation-name: pushphone; }
+    @keyframes pushphone { to { transform: scale(1.12); } }
+    .titles { bottom: calc(86px + env(safe-area-inset-bottom)); }
+    .titles h1 { font-size: clamp(50px, 15vw, 70px); }
+    .titles p { font-size: 15.5px; }
+    .credit-roll { min-height: 3em; align-items: start; }
+    .soc { gap: 12px; }
+    .yt { padding: 12px; }
+    .yt-head { flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .yt-head i { width: 44px; height: 44px; } .yt-head i svg { width: 23px; height: 23px; }
+    .yt-head b { font-size: 28px; }
+    .yt-go { margin-left: 0; width: 100%; justify-content: center; padding: 14px; }
+    .vids { gap: 14px 10px; }
+    /* phones: the title goes under the thumbnail (over it, it fights the thumbnail's own title art) */
+    .vid { aspect-ratio: auto; background: none; }
+    .vid img { aspect-ratio: 16 / 9; height: auto; }
+    .vid::after { display: none; }
+    .vid span { position: static; display: block; padding-top: 7px; font-size: 16px; text-shadow: none; }
+    .vid i { top: 6px; right: 6px; bottom: auto; width: 30px; height: 30px; } .vid i::before { border-left-width: 9px; border-top-width: 6px; border-bottom-width: 6px; margin-left: 2px; }
+    .soc { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .soc a { grid-template-columns: 38px minmax(0, 1fr); gap: 11px; padding: 13px 14px 13px 14px; }
+    .soc i { width: 38px; height: 38px; } .soc svg { width: 19px; height: 19px; }
+    .soc b { font-size: 19px; } .soc span span { font-size: 12.5px; }
+    .contact li { grid-template-columns: 92px minmax(0, 1fr); gap: 6px; }
+    .contact small { font-size: 11.5px; letter-spacing: .14em; }
+    .award small { font-size: 13px; letter-spacing: -.01em; }
+    .socials { padding-bottom: 36px; }
+    .contact a { font-size: 16.5px; }
+    .ring { margin-top: 12px; }
+    .stubs { grid-template-columns: 1fr; }
+    .stubs li:first-child { grid-column: auto; }
+    .stubs b { font-size: 19px; }
+    .lobby-grid { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+    .rail { padding-bottom: 76px; }
+    .cards { gap: 14px; } .card { width: calc(50% - 7px); padding: 6px; } .card:nth-child(2) { margin-top: 40px; }
+    .prog li { grid-template-columns: 1fr auto; gap: 4px 10px; }
+    .prog li span { grid-column: 1; grid-row: 2; }
+    .prog li time { grid-row: 1; grid-column: 2; }
+    footer { height: max(var(--screen, 100svh), var(--lvh, 100lvh), 560px); }
+    footer .stage.phone { left: 50%; top: 0; transform: translateX(-50%); width: max(100%, calc(max(var(--screen, 100svh), var(--lvh, 100lvh), 560px) * 9 / 16)); }
+    .bk { top: auto; bottom: calc(132px + env(safe-area-inset-bottom)); transform: none; right: var(--gutter); }
+    .bk .loc { font-size: 17px; margin-top: 14px; }
+    .colophon { bottom: calc(52px + env(safe-area-inset-bottom)); }
+    .bk::before { inset: -60px -40px -30px; background: radial-gradient(70% 60% at 50% 60%, rgba(3,9,10,.9), rgba(3,9,10,0) 78%); }
+    .bk h2 { font-size: clamp(48px, 14vw, 64px); }
+    .built-by { display: block; margin: 6px 0 0; padding: 0; border: 0; }
+  }
+  /* the colophon wraps to three lines on the narrowest phones: keep the contact rows clear of it */
+  @media (max-width: 359px) { .bk { bottom: calc(152px + env(safe-area-inset-bottom)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .screen img, .glow, .houselights, .spill, .dolly, .titles h1, .titles p, .ring { animation: none !important; }
+    .titles h1::after { display: none; }
+    .credit-roll > span { transition: none; }
+    .screen img, .glow { opacity: 1 !important; } .houselights { opacity: .2; } .spill { opacity: 1; } .dolly { transform: scale(1.16); }
+    .stage.phone .dolly { transform: scale(1.12); }
+    .titles h1, .titles p, .ring { opacity: 1; transform: none; }
+    [data-in] { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the first screen height in px (in-app browsers resize svh as the toolbar hides).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh';
+    const full = () => { const a = screen.width || 0, b = screen.height || 0; return innerWidth > innerHeight ? Math.min(a, b) : Math.max(a, b); };
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px');
+      if (document.body) { document.body.append(probe); r.style.setProperty('--lvh', Math.max(innerHeight, probe.offsetHeight, full()) + 'px'); probe.remove(); } };
+    pin(); addEventListener('resize', pin); addEventListener('DOMContentLoaded', () => { w = 0; pin(); }); })();
+</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Sections">
+    <a href="#showing">Films</a><a href="#photos">Photos</a><a href="#programme">Credits</a><a href="#bookings" class="bk-link">Bookings</a>
+  </nav>
+  <div class="stage desk" aria-hidden="true">
+    <div class="dolly">
+      <div class="screen"><img src="assets/photos/coat-shades.webp" srcset="assets/photos/coat-shades-800.webp 800w, assets/photos/coat-shades.webp 1440w" sizes="60vw" alt="" loading="lazy"></div>
+      <img class="house" src="assets/bg/cinema-wide.webp" srcset="assets/bg/cinema-wide-800.webp 800w, assets/bg/cinema-wide.webp 1344w" sizes="100vw" alt="" loading="lazy">
+      <img class="glow" src="assets/bg/glow-wide.webp" srcset="assets/bg/glow-wide-800.webp 800w, assets/bg/glow-wide.webp 1344w" sizes="100vw" alt="" loading="lazy">
+      <div class="spill"></div><div class="houselights"></div>
+    </div>
+  </div>
+  <div class="stage phone" aria-hidden="true">
+    <div class="dolly">
+      <div class="screen"><img src="assets/photos/coat-shades-phone.webp" alt="" loading="lazy"></div>
+      <img class="house" src="assets/bg/cinema-phone.webp" alt="" loading="lazy">
+      <img class="glow" src="assets/bg/glow-phone.webp" alt="" loading="lazy">
+      <div class="spill"></div><div class="houselights"></div>
+    </div>
+  </div>
+  <div class="titles">
+    <h1 data-text="Gemarius McClain">Gemarius McClain</h1>
+    <p class="credit-roll">
+      <span class="on"><span><b>Darius</b> in The Inner Room · written and directed by Gemarius, 2026</span></span>
+      <span><span><b>Captain Hook</b> in Peter Pan: Ready to Rise · McCaw Hall, 2026</span></span>
+      <span><span><b>Gino</b> in We Just Wanted Lunch · comedy he wrote and directed, 2026</span></span>
+      <span><span><b>Skull Face</b> in Skull Face II · horror, 2025</span></span>
+      <span><span><b>Spider-Man / Miles Parker</b> in The Black Spider-Man · series, 2022–26</span></span>
+      <span><span><b>Mr. Lawrence</b> in Little Women · musical, 2026</span></span>
+    </p>
+    <a class="ring" href="#showing"><i></i>Now showing</a>
+  </div>
+</header>
+
+<main>
+  <section class="socials" id="socials" aria-labelledby="socials-h">
+    <div class="socials-in">
+      <div class="socials-head"><h2 id="socials-h">Socials</h2><p class="kicker">Films, skits and more</p></div>
+      <div class="soc-grid">
+        <div class="yt">
+          <div class="yt-head"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15.1V8.9l5.3 3.1z"/></svg></i><span><b>YouTube</b><span>Yk Marius · @ykmarius</span></span><a class="yt-go" href="https://www.youtube.com/@ykmarius" target="_blank" rel="noopener">Visit the channel</a></div>
+          <ul class="vids">
+          <li><a class="vid" href="https://www.youtube.com/watch?v=Lw8DjM4hX3A" target="_blank" rel="noopener"><img src="assets/films/spider-man-2-640.webp" srcset="assets/films/spider-man-2-640.webp 640w, assets/films/spider-man-2.webp 1280w" sizes="(max-width:700px) 46vw, (max-width:1100px) 45vw, 30vw" alt="" loading="lazy"><span>The Black Spider-Man II</span><i></i></a></li>
+          <li><a class="vid" href="https://www.youtube.com/watch?v=M4U2bwfzdWI" target="_blank" rel="noopener"><img src="assets/films/skull-face-640.webp" srcset="assets/films/skull-face-640.webp 640w, assets/films/skull-face.webp 1280w" sizes="(max-width:700px) 46vw, (max-width:1100px) 45vw, 30vw" alt="" loading="lazy"><span>Skull Face</span><i></i></a></li>
+          <li><a class="vid" href="https://www.youtube.com/watch?v=mO5OCMfZ_EA" target="_blank" rel="noopener"><img src="assets/films/wallet-640.webp" srcset="assets/films/wallet-640.webp 640w, assets/films/wallet.webp 1280w" sizes="(max-width:700px) 46vw, (max-width:1100px) 45vw, 30vw" alt="" loading="lazy"><span>Where's My Wallet</span><i></i></a></li>
+          <li><a class="vid" href="https://www.youtube.com/watch?v=FjahH300wn4" target="_blank" rel="noopener"><img src="assets/films/mustache-640.webp" srcset="assets/films/mustache-640.webp 640w, assets/films/mustache.webp 1280w" sizes="(max-width:700px) 46vw, (max-width:1100px) 45vw, 30vw" alt="" loading="lazy"><span>The Mustache Guy</span><i></i></a></li>
+          </ul>
+        </div>
+        <ul class="soc">
+          <li><a href="https://instagram.com/yk_marius" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></i><span><b>Instagram</b><span>@yk_marius</span></span></a></li>
+          <li><a href="https://tiktok.com/@ykmarius" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.6 2.5c.4 2.5 1.9 4.1 4.4 4.3v3.4c-1.6.1-3.1-.4-4.4-1.3v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.5a2.5 2.5 0 1 0 1.5 2.3V2.5z"/></svg></i><span><b>TikTok</b><span>@ykmarius</span></span></a></li>
+          <li><a href="https://www.snapchat.com/add/ykmarius_85" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8c3.1 0 5.2 2.3 5.2 5.4v2.2l1.5-.5c.6-.2 1.1.5.7 1-.5.6-1.4.9-2.1 1.1.5 1.7 1.9 3.1 3.5 3.6.4.1.4.7 0 .9-.7.3-1.6.4-2.1.6-.2.4-.1 1.1-.7 1.1-.8 0-1.6-.3-2.6.1-1 .4-1.9 1.6-3.4 1.6s-2.4-1.2-3.4-1.6c-1-.4-1.8-.1-2.6-.1-.6 0-.5-.7-.7-1.1-.5-.2-1.4-.3-2.1-.6-.4-.2-.4-.8 0-.9 1.6-.5 3-1.9 3.5-3.6-.7-.2-1.6-.5-2.1-1.1-.4-.5.1-1.2.7-1l1.5.5V8.2c0-3.1 2.1-5.4 5.2-5.4z"/></svg></i><span><b>Snapchat</b><span>ykmarius_85</span></span></a></li>
+          <li class="all"><a href="https://linktr.ee/ykmariuss" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 2.5v19M4.2 6.5l15.6 9M19.8 6.5l-15.6 9"/></svg></i><span><b>All links</b><span>linktr.ee/ykmariuss</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="showing" id="showing">
+    <div class="bg"><img src="assets/bg/curtain.webp" srcset="assets/bg/curtain-800.webp 800w, assets/bg/curtain.webp 1344w" sizes="100vw" alt="" loading="lazy"></div>
+    <div class="showing-head"><p class="kicker">His reel and his films</p><h2>Now showing</h2></div>
+    <div class="box">
+      <div class="player">
+        <div class="player-frame"></div>
+        <p class="player-now" aria-live="polite"></p>
+      </div>
+      <ul class="stubs">
+        <li><button data-play="IO9wEXZal9c" data-poster="assets/films/reel.webp" data-title="Acting reel · Sep 2026"><img src="assets/films/reel-640.webp" alt="" loading="lazy"><span><b>Acting reel</b><span class="meta">Updated Sep 2026</span><span class="act"></span></span></button></li>
+        <li><button data-play="6V8fjftFLaQ" data-poster="assets/films/inner-room.webp" data-title="The Inner Room · drama"><img src="assets/films/inner-room-640.webp" alt="" loading="lazy"><span><b>The Inner Room</b><span class="meta">Darius · 2026</span><span class="act"></span></span></button></li>
+        <li><button data-play="vnm7TOPgpXM" data-poster="assets/films/lunch.webp" data-title="We Just Wanted Lunch · comedy"><img src="assets/films/lunch-640.webp" alt="" loading="lazy"><span><b>We Just Wanted Lunch</b><span class="meta">Gino · 2026</span><span class="act"></span></span></button></li>
+        <li><button data-play="Y_u7rsZC9ms" data-poster="assets/films/skull-face-2.webp" data-title="Skull Face II · horror"><img src="assets/films/skull-face-2-640.webp" alt="" loading="lazy"><span><b>Skull Face II</b><span class="meta">Skull Face · 2025</span><span class="act"></span></span></button></li>
+        <li><button data-play="r_ljNh4D_xY" data-poster="assets/films/kept-secret.webp" data-title="When a Kept Secret Gets Revealed · comedy"><img src="assets/films/kept-secret.webp" alt="" loading="lazy"><span><b>When a Kept Secret Gets Revealed</b><span class="meta">TyReek + 3 more · 2024</span><span class="act"></span></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="beam" id="photos" data-hscroll>
+    <div class="pin">
+      <div class="bg"><img src="assets/bg/beam.webp" srcset="assets/bg/beam-800.webp 800w, assets/bg/beam.webp 1344w" sizes="100vw" alt="" loading="lazy"></div>
+      <h2>Photos</h2>
+      <div class="rail">
+        <div class="track">
+          <a class="frame" href="assets/photos/black-smirk.webp" data-lb><img src="assets/photos/black-smirk-800.webp" srcset="assets/photos/black-smirk-400.webp 400w, assets/photos/black-smirk-800.webp 800w" sizes="420px" alt="Gemarius in a black sweater, a sly smile" loading="lazy"></a>
+          <a class="frame" href="assets/photos/white-fist.webp" data-lb><img class="tight" style="--face: 40% 22%" src="assets/photos/white-fist-800.webp" srcset="assets/photos/white-fist-400.webp 400w, assets/photos/white-fist-800.webp 800w" sizes="420px" alt="Gemarius in a white shirt on a navy backdrop, fist raised, a calm look" loading="lazy"></a>
+          <a class="frame" href="assets/photos/green-straight.webp" data-lb><img src="assets/photos/green-straight-800.webp" srcset="assets/photos/green-straight-400.webp 400w, assets/photos/green-straight-800.webp 800w" sizes="420px" alt="Gemarius in a green T-shirt on a green backdrop, straight to camera" loading="lazy"></a>
+          <a class="frame" href="assets/photos/bw-portrait.webp" data-lb><img src="assets/photos/bw-portrait-800.webp" srcset="assets/photos/bw-portrait-400.webp 400w, assets/photos/bw-portrait-800.webp 800w" sizes="420px" alt="Black and white portrait of Gemarius in a dark shirt, a steady look" loading="lazy"></a>
+          <a class="frame" href="assets/photos/black-smile.webp" data-lb><img src="assets/photos/black-smile-800.webp" srcset="assets/photos/black-smile-400.webp 400w, assets/photos/black-smile-800.webp 800w" sizes="420px" alt="Gemarius in a black sweater, hand on his shoulder, a wide smile" loading="lazy"></a>
+          <a class="frame" href="assets/photos/black-stare.webp" data-lb><img src="assets/photos/black-stare-800.webp" srcset="assets/photos/black-stare-400.webp 400w, assets/photos/black-stare-800.webp 800w" sizes="420px" alt="Gemarius in a black T-shirt, a close, level stare" loading="lazy"></a>
+          <a class="frame" href="assets/photos/coat-stare.webp" data-lb><img class="tight" style="--face: 50% 24%" src="assets/photos/coat-stare-800.webp" srcset="assets/photos/coat-stare-400.webp 400w, assets/photos/coat-stare-800.webp 800w" sizes="420px" alt="Gemarius in a dark coat over a red shirt, chin down, a serious look" loading="lazy"></a>
+          <a class="frame" href="assets/photos/black-lean.webp" data-lb><img src="assets/photos/black-lean-800.webp" srcset="assets/photos/black-lean-400.webp 400w, assets/photos/black-lean-800.webp 800w" sizes="420px" alt="Gemarius leaning his head on his arm, close up" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lobby" id="comedy">
+    <div class="bg"><img src="assets/bg/lobby.webp" srcset="assets/bg/lobby-800.webp 800w, assets/bg/lobby.webp 1344w" sizes="100vw" alt="" loading="lazy"></div>
+    <div class="lobby-grid">
+      <div class="award" data-in>
+        <p class="kicker">June 2024</p>
+        <h2>Best Comedian</h2>
+        <p>and Best Scene, for a play he helped&nbsp;rewrite.</p>
+        <small><span>Gino in We Just Wanted Lunch</span><span>Mr. Nicklebutt in Where's My Wallet</span></small>
+        <a class="ring" href="#showing" data-film="vnm7TOPgpXM"><i></i>Watch We Just Wanted Lunch</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="assets/photos/green-grin.webp" data-lb data-in><img src="assets/photos/green-grin-800.webp" srcset="assets/photos/green-grin-400.webp 400w, assets/photos/green-grin-800.webp 800w" sizes="(max-width:700px) 56vw, 26vw" alt="Gemarius over his shoulder, a big grin, green backdrop" loading="lazy"></a>
+        <a class="card" href="assets/photos/green-chin-2.webp" data-lb data-in><img src="assets/photos/green-chin-2-800.webp" srcset="assets/photos/green-chin-2-400.webp 400w, assets/photos/green-chin-2-800.webp 800w" sizes="(max-width:700px) 44vw, 20vw" alt="Gemarius, chin on his fist, green backdrop" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="programme" id="programme">
+    <div class="bg"><img src="assets/bg/curtain.webp" srcset="assets/bg/curtain-800.webp 800w, assets/bg/curtain.webp 1344w" sizes="100vw" alt="" loading="lazy" style="transform: scaleX(-1)"></div>
+    <div class="prog" data-in>
+      <h2>Credits</h2>
+      <h3>Short films</h3>
+      <ol>
+        <li><b>The Inner Room</b><span>Darius <i>· drama</i><em class="dir">wrote + directed</em></span><time>2026</time></li>
+        <li><b>We Just Wanted Lunch</b><span>Gino <i>· comedy</i><em class="dir">wrote + directed</em></span><time>2026</time></li>
+        <li><b>Skull Face II</b><span>Dontae, News Reporter, Skull Face <i>· horror</i><em class="dir">wrote + directed</em></span><time>2025</time></li>
+        <li><b>Where's My Wallet</b><span>Mr. Nicklebutt <i>· comedy</i><em class="dir">wrote + directed</em></span><time>2025</time></li>
+        <li><b>Skull Face</b><span>Dontae, News Reporter, Skull Face <i>· horror</i><em class="dir">wrote + directed</em></span><time>2024</time></li>
+        <li><b>When a Kept Secret Gets Revealed</b><span>TyReek, Quan, Dontae, Police Officer <i>· comedy</i><em class="dir">wrote + directed</em></span><time>2024</time></li>
+        <li><b>The Mustache Guy</b><span>John, Police Officer, News Reporter, Mr. Moostache <i>· comedy</i><em class="dir">wrote + directed</em></span><time>2021</time></li>
+      </ol>
+      <h3>Series</h3>
+      <ol>
+        <li><b>The Black Spider-Man</b><span>Spider-Man / Miles Parker, The Goblin, Mysterio, J. Jonah Jameson, News Reporter<em class="dir">wrote + directed</em></span><time>2022–26</time></li>
+      </ol>
+      <h3>Stage</h3>
+      <ol>
+        <li><b>Peter Pan: Ready to Rise</b><span>Captain Hook <i>· Acts On Stage, McCaw Hall</i></span><time>2026</time></li>
+        <li><b>Little Women</b><span>Mr. Lawrence, Troll <i>· musical</i></span><time>2026</time></li>
+      </ol>
+      <p class="folio"><a href="https://pitch.com/v/gemarius-mcclain-portfolio-7h62bm" target="_blank" rel="noopener">Full portfolio</a><small>Bio, training, skills, films and stage</small></p>
+    </div>
+  </section>
+</main>
+
+<footer id="bookings">
+  <div class="stage desk" aria-hidden="true">
+    <div class="dolly">
+      <div class="screen"><img src="assets/photos/black-arms-800.webp" srcset="assets/photos/black-arms-800.webp 800w, assets/photos/black-arms.webp 1440w" sizes="55vw" alt="" loading="lazy"></div>
+      <img class="house" src="assets/bg/cinema-wide.webp" srcset="assets/bg/cinema-wide-800.webp 800w, assets/bg/cinema-wide.webp 1344w" sizes="130vw" alt="" loading="lazy">
+      <div class="houselights"></div>
+    </div>
+  </div>
+  <div class="stage phone" aria-hidden="true">
+    <div class="dolly">
+      <div class="screen"><img src="assets/photos/black-arms-800.webp" alt="" loading="lazy"></div>
+      <img class="house" src="assets/bg/cinema-phone.webp" alt="" loading="lazy">
+      <div class="houselights"></div>
+    </div>
+  </div>
+  <div class="bk">
+    <p class="kicker">Seattle, Washington</p>
+    <h2>Casting &amp; bookings</h2>
+    <p class="loc">Actor and filmmaker, screen and stage.</p>
+    <ul class="contact">
+      <li><small>Email</small><a data-mail="gemarius206|gmail.com" href="https://instagram.com/yk_marius">Email him</a></li>
+      <li><small>Instagram</small><a href="https://instagram.com/yk_marius" target="_blank" rel="noopener">@yk_marius</a></li>
+      <li><small>Links</small><a href="https://linktr.ee/ykmariuss" target="_blank" rel="noopener">linktr.ee/ykmariuss</a></li>
+    </ul>
+  </div>
+  <p class="colophon">&copy; 2026 Gemarius McClain <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Gemarius McClain's official site</span></p>
+</footer>
+
+<script>
+  requestAnimationFrame(() => document.querySelector('.hero').classList.add('go'));
+  // The email is assembled here so the raw HTML carries no scrapeable address.
+  document.querySelectorAll('[data-mail]').forEach(a => { const [u, d] = a.dataset.mail.split('|'); a.href = 'mailto:' + u + '@' + d; a.textContent = u + '@' + d; });
+  // Credits under the name take turns (held on the first one with reduced motion).
+  (() => { const roll = [...document.querySelectorAll('.credit-roll > span')];
+    if (roll.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setTimeout(() => setInterval(() => { if (document.hidden) return;
+      const a = roll[i]; i = (i + 1) % roll.length; const b = roll[i];
+      a.classList.remove('on'); a.classList.add('off'); setTimeout(() => a.classList.remove('off'), 650);
+      b.classList.add('on'); }, 3400), 1800); })();
+  // "Watch We Just Wanted Lunch" in the lobby: play that film on the big screen.
+  document.querySelectorAll('[data-film]').forEach(a => a.addEventListener('click', e => {
+    const b = document.querySelector(`.stubs [data-play="${a.dataset.film}"]`);
+    if (b) { e.preventDefault(); b.click(); }
+    else { // not on the stub list: load it straight into the player
+      e.preventDefault();
+      const f = document.querySelector('.player-frame');
+      f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.film}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="We Just Wanted Lunch" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      document.querySelector('.player-now').textContent = 'We Just Wanted Lunch · comedy';
+      document.querySelectorAll('.stubs button').forEach(x => x.classList.remove('on'));
+      document.getElementById('showing').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }));
+</script>
+<script src="assets/gm.js" defer></script>
+</body>
+</html>
