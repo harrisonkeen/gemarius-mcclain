@@ -1,0 +1,261 @@
+{
+  "slots": {
+    "photo-1": {
+      "src": "assets/photos/black-smirk-800.webp",
+      "srcset": [
+        [
+          "assets/photos/black-smirk-400.webp",
+          400
+        ],
+        [
+          "assets/photos/black-smirk-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius in a black sweater, a sly smile",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-2": {
+      "src": "assets/photos/white-fist-800.webp",
+      "srcset": [
+        [
+          "assets/photos/white-fist-400.webp",
+          400
+        ],
+        [
+          "assets/photos/white-fist-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius in a white shirt on a navy backdrop, fist raised, a calm look",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-3": {
+      "src": "assets/photos/green-straight-800.webp",
+      "srcset": [
+        [
+          "assets/photos/green-straight-400.webp",
+          400
+        ],
+        [
+          "assets/photos/green-straight-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius in a green T-shirt on a green backdrop, straight to camera",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-4": {
+      "src": "assets/photos/bw-portrait-800.webp",
+      "srcset": [
+        [
+          "assets/photos/bw-portrait-400.webp",
+          400
+        ],
+        [
+          "assets/photos/bw-portrait-800.webp",
+          800
+        ]
+      ],
+      "alt": "Black and white portrait of Gemarius in a dark shirt, a steady look",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-5": {
+      "src": "assets/photos/black-smile-800.webp",
+      "srcset": [
+        [
+          "assets/photos/black-smile-400.webp",
+          400
+        ],
+        [
+          "assets/photos/black-smile-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius in a black sweater, hand on his shoulder, a wide smile",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-6": {
+      "src": "assets/photos/black-stare-800.webp",
+      "srcset": [
+        [
+          "assets/photos/black-stare-400.webp",
+          400
+        ],
+        [
+          "assets/photos/black-stare-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius in a black T-shirt, a close, level stare",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-7": {
+      "src": "assets/photos/coat-stare-800.webp",
+      "srcset": [
+        [
+          "assets/photos/coat-stare-400.webp",
+          400
+        ],
+        [
+          "assets/photos/coat-stare-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius in a dark coat over a red shirt, chin down, a serious look",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "photo-8": {
+      "src": "assets/photos/black-lean-800.webp",
+      "srcset": [
+        [
+          "assets/photos/black-lean-400.webp",
+          400
+        ],
+        [
+          "assets/photos/black-lean-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius leaning his head on his arm, close up",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "comedy-1": {
+      "src": "assets/photos/green-grin-800.webp",
+      "srcset": [
+        [
+          "assets/photos/green-grin-400.webp",
+          400
+        ],
+        [
+          "assets/photos/green-grin-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius over his shoulder, a big grin, green backdrop",
+      "poster": null,
+      "captions": {},
+      "link": null
+    },
+    "comedy-2": {
+      "src": "assets/photos/green-chin-2-800.webp",
+      "srcset": [
+        [
+          "assets/photos/green-chin-2-400.webp",
+          400
+        ],
+        [
+          "assets/photos/green-chin-2-800.webp",
+          800
+        ]
+      ],
+      "alt": "Gemarius, chin on his fist, green backdrop",
+      "poster": null,
+      "captions": {},
+      "link": null
+    }
+  },
+  "credits": [
+    {
+      "heading": "Short films",
+      "rows": [
+        {
+          "title": "The Inner Room",
+          "role": "Darius",
+          "detail": "drama",
+          "dir": "wrote + directed",
+          "year": "2026"
+        },
+        {
+          "title": "We Just Wanted Lunch",
+          "role": "Gino",
+          "detail": "comedy",
+          "dir": "wrote + directed",
+          "year": "2026"
+        },
+        {
+          "title": "Skull Face II",
+          "role": "Dontae, News Reporter, Skull Face",
+          "detail": "horror",
+          "dir": "wrote + directed",
+          "year": "2025"
+        },
+        {
+          "title": "Where's My Wallet",
+          "role": "Mr. Nicklebutt",
+          "detail": "comedy",
+          "dir": "wrote + directed",
+          "year": "2025"
+        },
+        {
+          "title": "Skull Face",
+          "role": "Dontae, News Reporter, Skull Face",
+          "detail": "horror",
+          "dir": "wrote + directed",
+          "year": "2024"
+        },
+        {
+          "title": "When a Kept Secret Gets Revealed",
+          "role": "TyReek, Quan, Dontae, Police Officer",
+          "detail": "comedy",
+          "dir": "wrote + directed",
+          "year": "2024"
+        },
+        {
+          "title": "The Mustache Guy",
+          "role": "John, Police Officer, News Reporter, Mr. Moostache",
+          "detail": "comedy",
+          "dir": "wrote + directed",
+          "year": "2021"
+        }
+      ]
+    },
+    {
+      "heading": "Series",
+      "rows": [
+        {
+          "title": "The Black Spider-Man",
+          "role": "Spider-Man / Miles Parker, The Goblin, Mysterio, J. Jonah Jameson, News Reporter",
+          "detail": "",
+          "dir": "wrote + directed",
+          "year": "2022–26"
+        }
+      ]
+    },
+    {
+      "heading": "Stage",
+      "rows": [
+        {
+          "title": "Peter Pan: Ready to Rise",
+          "role": "Captain Hook",
+          "detail": "Acts On Stage, McCaw Hall",
+          "dir": "",
+          "year": "2026"
+        },
+        {
+          "title": "Little Women",
+          "role": "Mr. Lawrence, Troll",
+          "detail": "musical",
+          "dir": "",
+          "year": "2026"
+        }
+      ]
+    }
+  ]
+}

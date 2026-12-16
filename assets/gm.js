@@ -54,7 +54,12 @@
       + '<img alt=""><button class="lb-n" aria-label="Next">&#8250;</button>';
     document.body.append(box);
     const img = box.querySelector('img'); let i = 0;
-    const show = n => { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].querySelector('img')?.alt || ''; };
+    // A photo swapped in the client editor keeps its old href: open the thumb's largest srcset file instead.
+    const base = s => (s || '').replace(/^.*\//, '').replace(/(-\d+)?\.\w+$/, '');
+    const full = a => { const t = a.querySelector('img'); if (!t || base(t.getAttribute('src')) === base(a.getAttribute('href'))) return a.href;
+      const best = (t.getAttribute('srcset') || '').split(',').map(x => x.trim().split(/\s+/)).filter(x => x[0]).sort((p, q) => parseInt(q[1]) - parseInt(p[1]))[0];
+      return new URL(best ? best[0] : t.getAttribute('src'), location.href).href; };
+    const show = n => { i = (n + links.length) % links.length; img.src = full(links[i]); img.alt = links[i].querySelector('img')?.alt || ''; };
     const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; };
     links.forEach((a, n) => a.addEventListener('click', e => {
       e.preventDefault(); show(n); box.hidden = false; document.documentElement.style.overflow = 'hidden';

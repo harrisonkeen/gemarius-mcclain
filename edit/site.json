@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "clientNote": "The cinema-screen photos at the top and bottom of your page, your films in Now showing and your YouTube videos are set up by hand, so they aren't in the editor. If you'd like any of them changed, just let me know.",
+  "slots": [
+    {
+      "id": "photo-1",
+      "label": "Photo 1",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-2",
+      "label": "Photo 2",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-3",
+      "label": "Photo 3",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-4",
+      "label": "Photo 4",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-5",
+      "label": "Photo 5",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-6",
+      "label": "Photo 6",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-7",
+      "label": "Photo 7",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "photo-8",
+      "label": "Photo 8",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "comedy-1",
+      "label": "Best Comedian photo 1",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "comedy-2",
+      "label": "Best Comedian photo 2",
+      "kind": "image",
+      "orientation": "portrait",
+      "variants": [
+        800
+      ],
+      "captions": []
+    }
+  ],
+  "credits": {
+    "fields": [
+      {
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "id": "role",
+        "label": "Role(s)"
+      },
+      {
+        "id": "detail",
+        "label": "Genre or venue (small grey line, optional)"
+      },
+      {
+        "id": "dir",
+        "label": "Green note (optional, e.g. wrote + directed)"
+      },
+      {
+        "id": "year",
+        "label": "Year"
+      }
+    ],
+    "heading": "<h3>{heading}</h3>",
+    "row": "<li><b>{title}</b><span>{role}{#detail} <i>· {detail}</i>{/detail}{#dir}<em class=\"dir\">{dir}</em>{/dir}</span><time>{year}</time></li>",
+    "group": "{heading}\n      <ol>\n        {first}{rest}\n      </ol>",
+    "columns": null,
+    "column": null,
+    "joiner": "\n      ",
+    "rowJoiner": "\n        "
+  }
+}
